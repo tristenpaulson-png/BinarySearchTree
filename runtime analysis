@@ -1,0 +1,34 @@
+Summary of tables:
+Linked list total cost: 5n runtime O(n)
+HashTable total cost 6n runtime O(n)
+Binary Search Tree total cost: 9n+3 Runtime: O(n)
+
+Evaluation: 
+
+Linked list: 
+
+Advantages are that, because of its linear nature, it takes very few resources to search, and it also takes few resources to sort, as long as you use merge sort. If you insert objects into a sorted list, it will stay sorted, giving you instant sorted prints. 
+
+Disadvantages: sorted insertions take longer if you insert in the middle of the list. Also, searches take longer. Both are because it is linear, so it has to go through all the values until it reaches the target. 
+
+ 
+
+HashTable: 
+
+The only real advantage is printing specific values and searching for them. Because hash tables use keys, they can find values quickly. 
+
+Disadvantages, however, are the fact that they aren’t sorted, and sorting them requires you to make a vector and then print the vector. 
+
+ 
+
+Binary search tree 
+
+The biggest advantage is that it always remains sorted. It also has the fastest print runtime due to its in-order traversal. 
+
+The weakness is that it uses the most resources to run because of the parent-child node system. Another weakness is that if you insert a sorted list into the search tree, it becomes a line, which increases runtime. 
+
+ 
+
+My recommendation: 
+
+I recommend binary search tree for this function. I recommend it because it has the lowest runtime and is therefore more efficient. I also think that because it is sorted automatically, it creates a cleaner print. Also, I think that finding certain values and printing them quickly is impactful in this case.  
