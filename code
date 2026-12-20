@@ -1,0 +1,145 @@
+//============================================================================
+// Name        : ProjectTwo.cpp
+// Author      : Tristen Paulson
+// Version     : 1.0
+// Copyright   : Copyright © 2023 SNHU COCE
+// Description : Project 2 Course Planner
+//============================================================================
+
+#include <algorithm>
+#include <iostream>
+#include <time.h>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+//create structure to hold course information
+struct Course {
+    string courseId; // unique key for sorting
+    string courseName;
+    vector<string> prerequistites;
+};
+// create binary search tree Node structure
+struct Node {
+    Course course;
+    Node* left;
+    Node* right;
+    //constructor to create a new node
+    Node() {
+        left = nullptr;
+        right = nullptr;
+    }
+
+    // initialize with a course
+    Node(Course aCourse) :
+        Node() {
+        course = aCourse;
+    }
+};
+// create binary search tree class and initialize attributes
+class BinarySearchTree {
+private:
+    Node* root;
+    void addNode(Node* node, Course course);
+    void inOrder(Node* node);
+public:
+    BinarySearchTree();
+    void InOrder();
+    void Insert(Course course);
+};
+// default constructor
+BinarySearchTree::BinarySearchTree() {
+    //housekeeping variables
+    root = nullptr;
+}
+// traverse the tree in order
+void BinarySearchTree::InOrder() {
+    //call inorder pass root
+    inOrder(root);
+}
+//insert a course
+void BinarySearchTree::Insert(Course course) {
+    //insert a course into the tree
+    if (root == nullptr) {
+        root = new Node(course);
+    }
+    else {
+        addNode(root, course);
+    }
+}
+// add a course recursively to tree
+void BinarySearchTree::addNode(Node* node, Course course) {
+    // if node is larger add to left
+    if (node->course.courseId.compare(course.courseId) > 0) {
+        //if no left node
+        if (node->left == nullptr) {
+            node->left = new Node(course);
+        }
+        //else recurse down the left node
+        else {
+            addNode(node->left, course);
+        }
+    }
+    // if node is smaller add to right
+    else {
+        //if no right node
+        if (node->right == nullptr) {
+            node->right = new Node(course);
+        }
+        // else recurse down from right node
+        else {
+            addNode(node->right, course);
+        }
+    }
+}
+// print tree in order
+void BinarySearchTree::inOrder(Node* node) {
+    if (node != nullptr) {
+        inOrder(node->left);
+        cout << node->course.courseId << ": "
+            << node->course.courseName << endl;
+        inOrder(node->right);
+    }
+}
+int main()
+{
+    BinarySearchTree* Bst = new BinarySearchTree();
+    string fileName;
+    int choice = 0;
+    string courseKey;
+    Course course;
+    // create menu
+    while (choice != 9) {
+        cout << "\nMenu:" << endl;
+        cout << " 2. Print Course List." << endl;
+        cout << " 9. Exit." << endl;
+        cout << "Enter choice: ";
+        //in case of accidental non-number input
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input. Please enter a number." << endl;
+            continue;
+        }
+        // take choice and create cases
+        switch (choice) {
+        case 2:
+            //call Bst through InOrder to print all Courses in order
+            cout << "\nHere is a sample schedule:\n" << endl;
+            Bst->InOrder();
+            break;
+         case 9:
+           // output exit statement
+           cout << "Thank you for using the course planner!" << endl;
+           break;
+        default:
+            //in case of invaild output
+            cout << choice << " is not a valid option." << endl;
+            break;
+        }
+    }
+    return 0;
+}
